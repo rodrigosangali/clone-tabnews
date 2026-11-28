@@ -21,7 +21,6 @@ describe("POST /api/v1/status", () => {
         action: "Verifique a documentação da API e utilize o método correto.",
         status_code: 405,
       });
-
     });
   });
 });

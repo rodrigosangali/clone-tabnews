@@ -13,7 +13,7 @@ async function query(queryObject) {
       message: "Erro na conexao com o Banco de Dados ou Query.",
       cause: error,
     });
-    throw serviceErrorObject
+    throw serviceErrorObject;
   } finally {
     await client?.end();
   }

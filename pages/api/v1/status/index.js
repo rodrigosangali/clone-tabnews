@@ -4,7 +4,7 @@ import controller from "infra/controller.js";
 
 const router = createRouter();
 
-router.get(getHandler)
+router.get(getHandler);
 
 export default router.handler(controller.errorHandlers);
 
@@ -13,7 +13,6 @@ async function getHandler(request, response) {
 
   // const versionPostgresResult = await database.query("SELECT version()")
   // const version_postgres = versionPostgresResult.rows[0].version
-
 
   const versionPostgresResult = await database.query("SHOW server_version;");
   const version_postgres = versionPostgresResult.rows[0].server_version;
@@ -44,4 +43,3 @@ async function getHandler(request, response) {
     },
   });
 }
-

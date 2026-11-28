@@ -4,7 +4,6 @@ import { resolve } from "node:path";
 import database from "infra/database";
 import controller from "infra/controller.js";
 
-
 const router = createRouter();
 
 router.get(getHandler);
@@ -21,26 +20,21 @@ const defaultMigrationOptins = {
 };
 
 async function getHandler(request, response) {
-
   let dbClient;
   try {
     dbClient = await database.getNewClient();
 
     const pendingMigrations = await migrationRunner({
       ...defaultMigrationOptins,
-      dbClient
+      dbClient,
     });
     return response.status(200).json(pendingMigrations);
-
-  }
-  finally {
+  } finally {
     await dbClient.end();
   }
-
 }
 
 async function postHandler(request, response) {
-
   let dbClient;
   try {
     dbClient = await database.getNewClient();
@@ -55,9 +49,7 @@ async function postHandler(request, response) {
       return response.status(201).json(migratedMigrations);
     }
     return response.status(200).json(migratedMigrations);
-  }
-  finally {
+  } finally {
     await dbClient.end();
   }
-
 }
